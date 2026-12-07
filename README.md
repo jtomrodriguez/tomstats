@@ -14,8 +14,8 @@ supporting statistics to a PDF. No PDF or CSV NuGet packages are required.
 
 Download the matching ZIP from the [latest GitHub release](https://github.com/jtomrodriguez/tomstats/releases/latest):
 
-- `tomstats-osx-arm64.zip` for Apple Silicon Macs (M1/M2/M3/M4)
-- `tomstats-osx-x64.zip` for Intel Macs
+- [Download for Apple Silicon Macs](https://github.com/jtomrodriguez/tomstats/releases/download/v1.0.0/tomstats-osx-arm64.zip) (`tomstats-osx-arm64.zip`, M1/M2/M3/M4)
+- [Download for Intel Macs](https://github.com/jtomrodriguez/tomstats/releases/download/v1.0.0/tomstats-osx-x64.zip) (`tomstats-osx-x64.zip`)
 
 Unzip it, open Terminal in the extracted `tomstats-osx-*` folder, and run:
 
