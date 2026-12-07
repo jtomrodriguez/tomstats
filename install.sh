@@ -26,6 +26,24 @@ case "$(file -b "$SCRIPT_DIR/tomstats")" in
         ;;
 esac
 
+HOST_ARCH=$(uname -m)
+case "$HOST_ARCH:$PACKAGE_NAME" in
+    x86_64:tomstats-osx-x64|arm64:tomstats-osx-arm64)
+        ;;
+    x86_64:tomstats-osx-arm64)
+        echo "This is the Apple Silicon build, but this Mac is Intel. Download tomstats-osx-x64.zip." >&2
+        exit 1
+        ;;
+    arm64:tomstats-osx-x64)
+        echo "This is the Intel build, but this Mac is Apple Silicon. Download tomstats-osx-arm64.zip." >&2
+        exit 1
+        ;;
+    *)
+        echo "Unsupported macOS architecture: $HOST_ARCH." >&2
+        exit 1
+        ;;
+esac
+
 printf '%s\n' \
     "This release is not signed or notarized by Apple." \
     "Only continue if you downloaded it from the official GitHub release."
