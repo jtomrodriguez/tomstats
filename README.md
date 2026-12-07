@@ -79,8 +79,8 @@ dotnet tool install --global --add-source ./artifacts/packages tomstats --versio
 ## Publishing GitHub downloads
 
 Pushing a version tag such as `v1.0.0` runs the release workflow. It builds
-self-contained Intel and Apple Silicon downloads and attaches ZIPs and
-SHA-256 checksums to a GitHub Release.
+self-contained Intel and Apple Silicon downloads and attaches their ZIPs to a
+GitHub Release.
 
 The app computes row counts, column summaries, basic numeric descriptive
 statistics, common category values, and a few sample rows. The question,
