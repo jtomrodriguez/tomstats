@@ -1,0 +1,53 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.rid }}
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [osx-arm64, osx-x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish standalone executable
+        run: dotnet publish -c Release -r "${{ matrix.rid }}" --self-contained true -o "artifacts/tomstats-${{ matrix.rid }}"
+      - name: Package release download
+        run: ditto -c -k --sequesterRsrc --keepParent "artifacts/tomstats-${{ matrix.rid }}" "artifacts/tomstats-${{ matrix.rid }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tomstats-${{ matrix.rid }}
+          path: artifacts/tomstats-${{ matrix.rid }}.zip
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tomstats-*
+          path: artifacts
+          merge-multiple: true
+      - name: Create release with downloadable builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          cd artifacts
+          sha256sum tomstats-*.zip > SHA256SUMS.txt
+          gh release create "$RELEASE_TAG" tomstats-*.zip SHA256SUMS.txt \
+            --title "$RELEASE_TAG" \
+            --generate-notes

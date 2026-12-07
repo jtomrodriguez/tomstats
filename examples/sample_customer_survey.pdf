@@ -1,0 +1,132 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2122 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+12 TL
+(CSV QUESTION ANALYSIS) Tj
+T*
+(Generated: 2026-12-03 16:49 -05:00) Tj
+T*
+() Tj
+T*
+(QUESTION) Tj
+T*
+(What are the minimum, maximum, and mean values for Rating in the summary? Explain briefly) Tj
+T*
+(what they describe.) Tj
+T*
+() Tj
+T*
+(SOURCE FILES) Tj
+T*
+(survey.csv) Tj
+T*
+() Tj
+T*
+(DATA SUMMARIES) Tj
+T*
+(File: survey.csv) Tj
+T*
+(Rows: 6; columns: 3) Tj
+T*
+(Column summaries:) Tj
+T*
+(- Customer: 6 non-empty; most common: "C01" \(1\), "C02" \(1\), "C03" \(1\), "C04" \(1\), "C05" \(1\)) Tj
+T*
+(- Rating: 6 non-empty; numeric count 6, min 3, max 5, mean 4.33333, median 4.5, population) Tj
+T*
+(SD 0.745356) Tj
+T*
+(- Feedback: 6 non-empty; most common: "Delivery was delayed" \(1\), "Excellent product" \(1\),) Tj
+T*
+("Fast delivery" \(1\), "Fast delivery and helpful support" \(1\), "Good quality and fast) Tj
+T*
+(delivery" \(1\)) Tj
+T*
+(Sample rows \(up to 3\):) Tj
+T*
+("Customer" | "Rating" | "Feedback") Tj
+T*
+("C01" | "5" | "Fast delivery and helpful support") Tj
+T*
+("C02" | "4" | "Good quality and fast delivery") Tj
+T*
+("C03" | "5" | "Excellent product") Tj
+T*
+() Tj
+T*
+() Tj
+T*
+() Tj
+T*
+(LOCAL MODEL ANSWER) Tj
+T*
+(Conclusion: The Rating column in the survey.csv file contains numeric values representing) Tj
+T*
+(customer ratings.) Tj
+T*
+() Tj
+T*
+(Supporting evidence:) Tj
+T*
+() Tj
+T*
+(- Minimum value: 3) Tj
+T*
+(The minimum value for Rating is 3, indicating the lowest rating given by customers.) Tj
+T*
+() Tj
+T*
+(- Maximum value: 5) Tj
+T*
+(The maximum value for Rating is 5, indicating the highest rating given by customers.) Tj
+T*
+() Tj
+T*
+(- Mean value: 4.33333) Tj
+T*
+(The mean value of Rating is 4.33333, indicating the average rating given by customers. This) Tj
+T*
+(value is calculated using the entire population of ratings.) Tj
+T*
+() Tj
+T*
+(Note: The mean value is the average of all ratings, not necessarily representative of the) Tj
+T*
+("typical" or "average" rating. It is also affected by outliers \(data points that are) Tj
+T*
+(significantly different from the mean\). In this case, the mean value is 4.33333, which is) Tj
+T*
+(close to the median value of 4.5.) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2512
+%%EOF
