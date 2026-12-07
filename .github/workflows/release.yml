@@ -49,7 +49,6 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           cd artifacts
-          sha256sum tomstats-*.zip > SHA256SUMS.txt
-          gh release create "$RELEASE_TAG" tomstats-*.zip SHA256SUMS.txt \
+          gh release create "$RELEASE_TAG" tomstats-*.zip \
             --title "$RELEASE_TAG" \
             --generate-notes

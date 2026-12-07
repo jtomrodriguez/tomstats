@@ -20,7 +20,7 @@ fi
 
 printf '%s\n' \
     "This release is not signed or notarized by Apple." \
-    "Only continue if you downloaded it from the official GitHub release and verified its SHA256 checksum."
+    "Only continue if you downloaded it from the official GitHub release."
 printf 'Install tomstats as a command for your macOS user? [y/N] '
 IFS= read -r answer
 case "$answer" in

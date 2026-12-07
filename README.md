@@ -17,21 +17,8 @@ Download the matching ZIP from the [latest GitHub release](https://github.com/jt
 - [Download for Apple Silicon Macs](https://github.com/jtomrodriguez/tomstats/releases/download/v1.0.0/tomstats-osx-arm64.zip) (`tomstats-osx-arm64.zip`, M1/M2/M3/M4)
 - [Download for Intel Macs](https://github.com/jtomrodriguez/tomstats/releases/download/v1.0.0/tomstats-osx-x64.zip) (`tomstats-osx-x64.zip`)
 
-Download `SHA256SUMS.txt` from the same release. From the folder containing
-your ZIP, verify its checksum before unzipping. For Intel, run:
-
-```sh
-grep 'tomstats-osx-x64.zip$' SHA256SUMS.txt | shasum -a 256 -c
-```
-
-For Apple Silicon, use:
-
-```sh
-grep 'tomstats-osx-arm64.zip$' SHA256SUMS.txt | shasum -a 256 -c
-```
-
-If the checksum reports `OK`, unzip the archive, open Terminal in its
-`tomstats-osx-*` folder, and install the command for your macOS user:
+Unzip the archive, open Terminal in its `tomstats-osx-*` folder, and install
+the command for your macOS user:
 
 ```sh
 sh ./install.sh
@@ -47,9 +34,10 @@ tomstats --help
 
 The downloads are not signed or notarized by Apple, so Gatekeeper may show a
 warning. The installer removes quarantine only from the installed tomstats
-files after you confirm. This does not disable Gatekeeper globally. The
-executable is self-contained and does not require the .NET SDK; Ollama and a
-downloaded model are still required.
+files after you confirm. Only install downloads from the official GitHub
+release. This does not disable Gatekeeper globally. The executable is
+self-contained and does not require the .NET SDK; Ollama and a downloaded
+model are still required.
 
 ## Run
 
