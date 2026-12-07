@@ -27,6 +27,37 @@ The release executable is self-contained and does not require the .NET SDK.
 Ollama must still be installed and running locally, with the selected model
 downloaded.
 
+### If macOS says it cannot verify the app
+
+These downloads are not signed and notarized by Apple, so Gatekeeper may block
+them with a warning that it cannot verify tomstats is free of malware. This is
+not a confirmed malware detection, but it does mean Apple has not notarized
+the app. Only continue if the ZIP came from this repository's release and its
+checksum matches the published `SHA256SUMS.txt`.
+
+Download `SHA256SUMS.txt` from the same release into the folder containing
+your ZIP. Verify the checksum before unzipping. For an Intel download, run:
+
+```sh
+grep 'tomstats-osx-x64.zip$' SHA256SUMS.txt | shasum -a 256 -c
+```
+
+For Apple Silicon, use:
+
+```sh
+grep 'tomstats-osx-arm64.zip$' SHA256SUMS.txt | shasum -a 256 -c
+```
+
+If the checksum reports `OK`, remove the quarantine attribute only from the
+extracted tomstats folder (use the folder matching your Mac):
+
+```sh
+xattr -dr com.apple.quarantine tomstats-osx-x64
+```
+
+Then run `./tomstats --help` from that folder. This does not disable Gatekeeper
+globally. Do not proceed if the checksum fails.
+
 ## Run
 
 ```sh
