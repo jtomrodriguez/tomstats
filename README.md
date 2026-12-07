@@ -12,7 +12,7 @@ supporting statistics to a PDF. No PDF or CSV NuGet packages are required.
 
 ## Download a release
 
-Download the matching ZIP from the repository's **Releases** page:
+Download the matching ZIP from the [latest GitHub release](https://github.com/jtomrodriguez/tomstats/releases/latest):
 
 - `tomstats-osx-arm64.zip` for Apple Silicon Macs (M1/M2/M3/M4)
 - `tomstats-osx-x64.zip` for Intel Macs
