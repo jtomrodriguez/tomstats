@@ -2,21 +2,29 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
-PACKAGE_NAME=$(basename "$SCRIPT_DIR")
-
-case "$PACKAGE_NAME" in
-    tomstats-osx-arm64|tomstats-osx-x64)
-        ;;
-    *)
-        echo "Run this installer from an extracted tomstats macOS release folder." >&2
-        exit 1
-        ;;
-esac
 
 if [ ! -x "$SCRIPT_DIR/tomstats" ]; then
     echo "The tomstats executable is missing or not executable in $SCRIPT_DIR." >&2
     exit 1
 fi
+
+if ! command -v file >/dev/null 2>&1; then
+    echo "The macOS 'file' command is required to identify this build's architecture." >&2
+    exit 1
+fi
+
+case "$(file -b "$SCRIPT_DIR/tomstats")" in
+    *arm64*)
+        PACKAGE_NAME=tomstats-osx-arm64
+        ;;
+    *x86_64*)
+        PACKAGE_NAME=tomstats-osx-x64
+        ;;
+    *)
+        echo "This tomstats executable is not a supported macOS ARM64 or Intel build." >&2
+        exit 1
+        ;;
+esac
 
 printf '%s\n' \
     "This release is not signed or notarized by Apple." \
