@@ -23,6 +23,8 @@ jobs:
           dotnet-version: 10.0.x
       - name: Publish standalone executable
         run: dotnet publish -c Release -r "${{ matrix.rid }}" --self-contained true -o "artifacts/tomstats-${{ matrix.rid }}"
+      - name: Add user installer
+        run: cp install.sh "artifacts/tomstats-${{ matrix.rid }}/install.sh"
       - name: Package release download
         run: ditto -c -k --sequesterRsrc --keepParent "artifacts/tomstats-${{ matrix.rid }}" "artifacts/tomstats-${{ matrix.rid }}.zip"
       - uses: actions/upload-artifact@v4
