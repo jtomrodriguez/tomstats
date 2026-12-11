@@ -211,31 +211,47 @@ internal static class LocalLlmClient
             {customSection}
             """;
 
-        using var response = await client.PostAsJsonAsync(
-            $"{baseUrl}/api/chat",
-            new
-            {
-                model,
-                messages = new[] { new { role = "user", content = prompt } },
-                stream = false
-            });
-
-        if (!response.IsSuccessStatusCode)
+        HttpResponseMessage response;
+        try
         {
-            var details = await response.Content.ReadAsStringAsync();
+            response = await client.PostAsJsonAsync(
+                $"{baseUrl}/api/chat",
+                new
+                {
+                    model,
+                    messages = new[] { new { role = "user", content = prompt } },
+                    stream = false
+                });
+        }
+        catch (HttpRequestException ex)
+        {
             throw new InvalidOperationException(
-                $"Ollama returned HTTP {(int)response.StatusCode} ({response.ReasonPhrase}): {details}");
+                $"Cannot connect to Ollama at {baseUrl}. Start the Ollama app or run `ollama serve` " +
+                $"in Terminal, then check `ollama list` for model '{model}'. " +
+                "If Ollama uses another address, pass it with --ollama-url. " +
+                $"Connection details: {ex.Message}",
+                ex);
         }
 
-        using var json = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
-        if (!json.RootElement.TryGetProperty("message", out var message)
-            || !message.TryGetProperty("content", out var content)
-            || string.IsNullOrWhiteSpace(content.GetString()))
+        using (response)
         {
-            throw new InvalidOperationException("Ollama returned a response without message content.");
-        }
+            if (!response.IsSuccessStatusCode)
+            {
+                var details = await response.Content.ReadAsStringAsync();
+                throw new InvalidOperationException(
+                    $"Ollama returned HTTP {(int)response.StatusCode} ({response.ReasonPhrase}): {details}");
+            }
 
-        return content.GetString()!;
+            using var json = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
+            if (!json.RootElement.TryGetProperty("message", out var message)
+                || !message.TryGetProperty("content", out var content)
+                || string.IsNullOrWhiteSpace(content.GetString()))
+            {
+                throw new InvalidOperationException("Ollama returned a response without message content.");
+            }
+
+            return content.GetString()!;
+        }
     }
 }
 

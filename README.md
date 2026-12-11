@@ -57,6 +57,26 @@ Use `tomstats --help` for all options. `--model` selects an installed
 Ollama model. `--ollama-url` changes the server URL; it defaults to
 `http://localhost:11434`.
 
+### If tomstats says "Connection refused" on localhost:11434
+
+Ollama must be running before `tomstats` can send it a question. Open the
+Ollama app, or start its local server in a separate Terminal window:
+
+```sh
+ollama serve
+```
+
+Keep that Terminal window open while using tomstats. In another Terminal,
+check that Ollama is responding and that the default model is installed:
+
+```sh
+ollama list
+ollama pull llama3.2
+```
+
+Then run the `tomstats` command again. If Ollama is listening on another
+address, pass it with `--ollama-url`.
+
 ## Build or install from source
 
 Requires the .NET 10 SDK. To build a standalone executable for the current
